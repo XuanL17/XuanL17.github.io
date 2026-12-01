@@ -90,3 +90,20 @@ body.blog-page:has(.blog-header){background:#fff}
 .blog-entry p{max-width:600px}
 @media(max-width:900px){.blog-entry{grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px}}
 @media(max-width:650px){.blog-entry{grid-template-columns:minmax(0,1fr);gap:18px}.entry-art{max-width:none}}
+
+/* Posts with sections: contents on the left, the article shifted right. */
+.post-toc{display:none}
+.post-longform h2{scroll-margin-top:24px}
+@media(min-width:1100px){
+article.has-toc{display:grid;grid-template-columns:200px minmax(0,760px);column-gap:64px;justify-content:start}
+article.has-toc>.blog-header{grid-column:2}
+article.has-toc>.article-flow{grid-column:2;grid-row:2}
+article.has-toc>.post-toc{display:block;grid-column:1;grid-row:2;position:sticky;top:36px;align-self:start;font-family:system-ui,sans-serif}
+article.has-toc+.post-end{margin-left:264px}
+.post-toc-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin:6px 0 14px}
+.post-toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.post-toc li{margin:0}
+.post-toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:.86rem;line-height:1.4;color:var(--muted);text-decoration:none}
+.post-toc a:hover{color:var(--ink)}
+.post-toc a.is-current{color:var(--ink);border-left-color:var(--ink)}
+}
