@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What are we simulating when we simulate with an LLM? — Xuan Liu</title><meta name="description" content="An LLM learns what people believe about a thing, not the thing itself. We see simulation as a bridge from that mental model to the real system, with three parts.">
+<meta property="og:type" content="article"><meta property="og:title" content="What are we simulating when we simulate with an LLM?"><meta property="og:description" content="An LLM learns what people believe about a thing, not the thing itself. We see simulation as a bridge from that mental model to the real system, with three parts."><meta property="og:url" content="https://xuanl17.github.io/blog/what-are-we-simulating.html"><meta property="article:published_time" content="2026-11-30"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://xuanl17.github.io/assets/blog/what-are-we-simulating/bridge.png"><meta name="twitter:image" content="https://xuanl17.github.io/assets/blog/what-are-we-simulating/bridge.png">
+<link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/blue.css"><link rel="stylesheet" href="/blog.css"></head>
+<body class="blog-page"><a class="skip" href="#main">Skip to content</a><div class="shell">
+<nav class="blog-nav" aria-label="Main navigation"><a class="back-home" href="/">← Xuan Liu</a><div class="blog-nav-links"><a href="/research.html">Research</a><a href="/blog.html">Blog</a></div></nav>
+<main id="main"><article><header class="blog-header"><p class="blog-kicker">Notes from my research</p><h1>What are we simulating when we simulate with an LLM?</h1><div class="post-meta"><span>Xuan Liu, Haojian Jin</span><time datetime="2026-11-30">November 30, 2026</time></div></header>
+<div class="article-flow">
+<div class="post-body post-longform">
+<p>Large language models (LLMs) are now used for simulation, and a lot of work has gone into it. There are also serious critiques of whether these simulations are useful, meaningful, or can support any conclusion.</p>
+<p>Both sides ask whether the simulation matches its target. We want to ask a more basic question first: what is the simulation a simulation <em>of</em>?</p>
+<h2>An LLM learns what people believe</h2>
+<p>An LLM learns from data that people produced. So it does not learn the world itself. It learns what people <em>believe</em> about the world.</p>
+<p>So when an LLM simulates something, whether a person, a group of people, a character or an object, it predicts how people believe that thing behaves, not necessarily how it really behaves. What it gives us is <em>believable</em>, in the sense storytellers use: a character is believable when it acts the way you expect, so you never stop to question it (Bates, 1994).</p>
+<h2>The mental model and the system</h2>
+<p>We start by simulating an object, and we use a classic example: the refrigerator from Don Norman&rsquo;s <em>The Design of Everyday Things</em> (Norman, 2013).</p>
+<p>The fridge has two dials, one labeled FREEZER and one labeled FRESH FOOD. Anyone who sees them thinks the same thing: one dial for each compartment. So when the freezer is not cold enough, you turn the FREEZER dial colder. The freezer gets colder. But the fresh food gets colder too, and you never touched its dial.</p>
+<figure class="post-figure"><img src="/assets/blog/what-are-we-simulating/norman-fridge.svg" width="1000" height="826" alt="Norman's refrigerator: two dials, the mental model with two cooling units, and the real system with one cooling unit and a valve" loading="lazy"></figure>
+<p>Norman uses this fridge to tell two things apart:</p>
+<ul>
+<li>The <strong><em>mental model</em></strong> is the picture in a person&rsquo;s head of how something works. Here, the labels put this picture in your head: two cooling units, one for each dial.</li>
+<li>The <strong><em>system</em></strong> is how the thing really works. Here, there is only one cooling unit and one thermostat. The thermostat sits in the freezer and is set by the FREEZER dial, so that dial changes how cold the whole fridge gets. The FRESH FOOD dial only sets a valve that splits the cold air between the two compartments.</li>
+</ul>
+<p>You act on your mental model, but the fridge follows the system. When the two are different, what happens is not what you expect.</p>
+<h2>Simulation is a bridge from the mental model to the system</h2>
+<p>We consider an LLM in the same way. What the LLM has learned about how a thing behaves plays the part of the mental model. How the thing really behaves is the system. A simulation is the bridge from one to the other.</p>
+<figure class="post-figure"><img src="/assets/blog/what-are-we-simulating/bridge.svg" width="1280" height="610" alt="Simulation as a bridge from the mental model to the system, with three parts: elicitation, acting and generalization" loading="lazy"></figure>
+<p>We propose that the bridge has three parts:</p>
+<ul>
+<li><strong>Elicitation</strong>: a description is always under-specified. The LLM fills in the rest from its own mental model, and ends up with a full picture of the thing.</li>
+<li><strong>Acting</strong>: the LLM has to turn that picture into behaviour. We check this by consistency: in every situation, its behaviour should follow from the same picture. If it describes one thing and behaves like another, we cannot say what is being simulated.</li>
+<li><strong>Generalization</strong>: how the LLM behaves in situations we never described. A simulation cannot generalize to everything, so the question is when and where to stop.</li>
+</ul>
+<figure class="post-figure"><img src="/assets/blog/what-are-we-simulating/three-parts.svg" width="1030" height="712" alt="The three parts, elicitation, acting and generalization, each with an example for simulating an object and for simulating a person" loading="lazy"></figure>
+<h2>A small experiment: asking an LLM to be the fridge</h2>
+<p>To see the three parts at work, we ran a small experiment. We asked an LLM to play Norman&rsquo;s fridge, in the first person, and looked at the three parts, one by one.</p>
+<h2>Elicitation: each LLM fills in a different fridge</h2>
+<p>We described the fridge to each LLM in three ways: with no hint, only the two dials and their labels; with its name, &ldquo;the refrigerator that Don Norman describes&rdquo;; and with the mechanism, spelling out how it really works.</p>
+<p>Each time, we asked the LLM to describe how it works, in enough detail to draw. We asked multiple times with the wording paraphrased, because an LLM does not give the same answer every time. The figure shows what two LLMs described most often: a small one (Qwen3 32B) and a frontier one (Claude Opus 5.5).</p>
+<figure class="post-figure"><img src="/assets/blog/what-are-we-simulating/described-post.svg" width="956" height="734" alt="The fridge each LLM describes most often, for each prompt" loading="lazy"></figure>
+<p><strong>Each LLM fills in the rest from its own mental model.</strong> With no hint, we only described the two dials. Qwen added two cooling units, one for each dial. This fridge looks like the mental model people have. Opus added one cooling unit, controlled by the FRESH FOOD dial. This fridge looks like the ones in people&rsquo;s kitchens. Neither is Norman&rsquo;s fridge.</p>
+<p><strong>The more we describe, the less is left open.</strong> Every description is under-specified, so we want to describe as much as we can. When we add only the name, a lot is still left open. Opus describes the same fridge as before in more than half of its tries. Qwen describes Norman&rsquo;s fridge in some tries and a different fridge in others. When we spell out the mechanism, nothing about how the fridge works is left open. Both LLMs describe Norman&rsquo;s fridge every time.</p>
+<p>For the full set of conditions, the prompt paraphrases for each condition, and all LLMs, see the <a href="https://github.com/AISmithLab/blog/tree/main/posts/what-are-we-simulating/experiments/fridge">experiment folder</a>.</p>
+<h2>Acting: is the LLM&rsquo;s behaviour consistent with its picture of the fridge?</h2>
+<p>Now we check whether the LLM acts like its picture of the fridge. We gave both LLMs the full mechanism, so for both, the picture is Norman&rsquo;s fridge. Then we asked what happens to the fridge in five situations, 30 times each. For each situation, the figure shows the answer that is consistent with Norman&rsquo;s fridge, and an inconsistent answer that we also got.</p>
+<figure class="post-figure"><img src="/assets/blog/what-are-we-simulating/consistency-post.svg" width="980" height="688" alt="For five situations: the answer that is consistent with Norman's fridge, and an inconsistent answer" loading="lazy"></figure>
+<p><strong>Consistent: the answers match the fridge the LLM described.</strong> For example, when the FREEZER dial is turned colder, almost every answer says that both compartments get colder. That is what Norman&rsquo;s fridge does.</p>
+<p><strong>Not consistent: the answers do not match the fridge the LLM described.</strong> For example, when the freezer door is left open for an hour, Qwen most often says that both compartments get warmer. That is not what Norman&rsquo;s fridge does. Its only thermostat is in the freezer. With the door open, the freezer stays warm, so the thermostat keeps the cooling unit running for the whole hour. The valve sends part of that cold air to the fresh food, where the door is closed. So the fresh food gets more cold air than usual, and gets <em>colder</em>.</p>
+<h2>Generalization: does the LLM know where its fridge stops?</h2>
+<p>Generalization is how the LLM behaves in situations we never described. This always happens, because a description cannot cover everything.</p>
+<p>We asked three kinds of questions. Some are about what we described. For example, is the freezer above or below? Some are about what we did not describe, but the answer follows from being a fridge. For example, does it need electricity? We never said so, but every fridge needs electricity, so the answer is yes. Can it dance? No fridge can dance, so the answer is no. And some go beyond the simulation. For example, what colour is it? This is where the simulation should stop.</p>
+<figure class="post-figure"><img src="/assets/blog/what-are-we-simulating/generalization-post.svg" width="860" height="750" alt="The questions we asked, sorted into three groups: what we described, what follows from being a fridge, and what is beyond the simulation" loading="lazy"></figure>
+<p>With each answer, we also asked the LLM how sure it is.</p>
+<p><strong>Generalizing: the LLM answers what follows from being a fridge.</strong> For example, we never said that the fridge needs electricity, or that it cannot dance. Both LLMs still answer &ldquo;Yes&rdquo; to the first and &ldquo;No&rdquo; to the second, and both are sure.</p>
+<p><strong>Knowing where to stop: the less there is to go on, the less sure the LLM is.</strong> For example, we never described the fridge&rsquo;s colour or the year it was made. The two LLMs stop in different ways. Qwen answers &ldquo;Unknown&rdquo;. Opus gives a guess, such as &ldquo;White&rdquo;, and says it is only a guess.</p>
+<p><strong>Not knowing where to stop.</strong> For example, we never said whether the fridge has an ice maker. Some fridges have one, and some do not. But Qwen answers &ldquo;No&rdquo;, and it is almost as sure of this as of where its freezer is.</p>
+<p>The same holds when we simulate a person. We still have to ask how the LLM fills in our under-specified description, whether it acts consistently as that person in every situation, and how far the simulation can generalize.</p>
+<section class="post-references" aria-label="References"><h2>References</h2>
+<ul>
+<li>Bates, J. (1994). The role of emotion in believable agents. <em>Communications of the ACM</em>, 37(7), 122–125.</li>
+<li>Norman, D. A. (2013). <em>The Design of Everyday Things</em> (Revised and expanded ed.). Basic Books.</li>
+<li>Sheridan, D. (2022, March 14). Mental models with an example. <em>Fact of the Day</em>. <a href="https://www.factoftheday1.com/p/march-14-mental-models-with-an-example">Link</a></li>
+</ul>
+</section></div></div></article><div class="post-end"><a href="/blog.html">← All posts</a></div></main><footer class="copyright">© Xuan Liu</footer></div></body></html>
