@@ -86,5 +86,7 @@
 body.blog-page:has(.blog-header){background:#fff}
 
 /* Wider covers on the blog list now that they are two-panel strips. */
-.blog-entry{grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:36px;max-width:960px}
-@media(max-width:650px){.blog-entry{grid-template-columns:minmax(0,1fr);gap:18px}.entry-art{max-width:340px}}
+.blog-entry{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:44px;max-width:1120px}
+.blog-entry p{max-width:600px}
+@media(max-width:900px){.blog-entry{grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px}}
+@media(max-width:650px){.blog-entry{grid-template-columns:minmax(0,1fr);gap:18px}.entry-art{max-width:none}}
