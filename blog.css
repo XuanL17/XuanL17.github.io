@@ -107,3 +107,13 @@ article.has-toc+.post-end{margin-left:264px}
 .post-toc a:hover{color:var(--ink)}
 .post-toc a.is-current{color:var(--ink);border-left-color:var(--ink)}
 }
+
+/* On wide screens, let a post with contents use more of the window. */
+@media(min-width:1280px){
+.blog-page .shell:has(article.has-toc){max-width:1440px}
+article.has-toc{grid-template-columns:220px minmax(0,860px);column-gap:72px}
+article.has-toc>.article-flow{max-width:none}
+article.has-toc>.blog-header{max-width:none}
+article.has-toc .post-body{font-size:1.2rem}
+article.has-toc+.post-end{max-width:860px;margin-left:292px}
+}
