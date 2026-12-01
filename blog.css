@@ -84,3 +84,7 @@
 
 /* Post pages read on plain white; the blog list keeps the site background. */
 body.blog-page:has(.blog-header){background:#fff}
+
+/* Wider covers on the blog list now that they are two-panel strips. */
+.blog-entry{grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:36px;max-width:960px}
+@media(max-width:650px){.blog-entry{grid-template-columns:minmax(0,1fr);gap:18px}.entry-art{max-width:340px}}
