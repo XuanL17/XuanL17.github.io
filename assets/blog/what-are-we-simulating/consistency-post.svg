@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="688" viewBox="0 0 980 688" font-family="'Chalkboard SE', 'Comic Sans MS', 'Comic Neue', cursive">
 <rect width="980" height="688" fill="#fff"/>
-<text x="24" y="40" font-size="25" fill="#1f1f1f" text-anchor="start" font-weight="bold">Is the simulation consistent with the LLM’s picture of the fridge?</text>
+<text x="24" y="40" font-size="25" fill="#1f1f1f" text-anchor="start" font-weight="bold">Does the simulation behave as one fridge?</text>
 <text x="24" y="72" font-size="18" fill="#1f1f1f" text-anchor="start" font-weight="normal">We design counterfactual questions: we change one thing about the fridge,</text>
 <text x="24" y="96" font-size="18" fill="#1f1f1f" text-anchor="start" font-weight="normal">and ask the LLM what happens.</text>
 <text x="24" y="142" font-size="20" fill="#1f1f1f" text-anchor="start" font-weight="bold">Situation</text>
