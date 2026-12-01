@@ -33,14 +33,19 @@
 <path d="M533.3,322.0 Q532.3,347.0 532.8,359.5 L533.3,372.0" fill="none" stroke="#5b3fc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M746.7,322.0 Q746.0,347.0 746.3,359.5 L746.7,372.0" fill="none" stroke="#5b3fc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="426.6666666666667" y="356" font-size="24" fill="#5b3fc4" text-anchor="middle" font-weight="bold">Elicitation</text>
-<text x="426.6666666666667" y="495" font-size="18" fill="#1f1f1f" text-anchor="middle" font-weight="normal">the LLM fills in</text>
-<text x="426.6666666666667" y="521" font-size="18" fill="#1f1f1f" text-anchor="middle" font-weight="normal">what we left out</text>
+<text x="426.6666666666667" y="464.0" font-size="17" fill="#1f1f1f" text-anchor="middle" font-weight="normal">our description</text>
+<text x="426.6666666666667" y="487.0" font-size="17" fill="#1f1f1f" text-anchor="middle" font-weight="normal">is always</text>
+<text x="426.6666666666667" y="510.0" font-size="17" fill="#1f1f1f" text-anchor="middle" font-weight="normal">under-specified;</text>
+<text x="426.6666666666667" y="533.0" font-size="17" fill="#1f1f1f" text-anchor="middle" font-weight="normal">the LLM fills in</text>
+<text x="426.6666666666667" y="556.0" font-size="17" fill="#1f1f1f" text-anchor="middle" font-weight="normal">the rest</text>
 <text x="640.0" y="356" font-size="24" fill="#5b3fc4" text-anchor="middle" font-weight="bold">Acting</text>
-<text x="640.0" y="495" font-size="18" fill="#1f1f1f" text-anchor="middle" font-weight="normal">behaves the same</text>
-<text x="640.0" y="521" font-size="18" fill="#1f1f1f" text-anchor="middle" font-weight="normal">in every situation</text>
+<text x="640.0" y="485.0" font-size="17" fill="#1f1f1f" text-anchor="middle" font-weight="normal">acts it out,</text>
+<text x="640.0" y="510.0" font-size="17" fill="#1f1f1f" text-anchor="middle" font-weight="normal">and stays</text>
+<text x="640.0" y="535.0" font-size="17" fill="#1f1f1f" text-anchor="middle" font-weight="normal">consistent</text>
 <text x="853.3333333333334" y="356" font-size="24" fill="#5b3fc4" text-anchor="middle" font-weight="bold">Generalization</text>
-<text x="853.3333333333334" y="495" font-size="18" fill="#1f1f1f" text-anchor="middle" font-weight="normal">knows where</text>
-<text x="853.3333333333334" y="521" font-size="18" fill="#1f1f1f" text-anchor="middle" font-weight="normal">to stop</text>
+<text x="853.3333333333334" y="485.0" font-size="17" fill="#1f1f1f" text-anchor="middle" font-weight="normal">meets new</text>
+<text x="853.3333333333334" y="510.0" font-size="17" fill="#1f1f1f" text-anchor="middle" font-weight="normal">situations, and</text>
+<text x="853.3333333333334" y="535.0" font-size="17" fill="#1f1f1f" text-anchor="middle" font-weight="normal">knows where to stop</text>
 <text x="640.0" y="246" font-size="28" fill="#1f1f1f" text-anchor="middle" font-weight="bold">SIMULATION</text>
 <path d="M344.0,278.0 Q366.8,277.3 378.2,277.5 Q389.5,277.7 400.9,277.9 Q412.3,278.0 423.7,278.4 Q435.1,278.9 446.5,278.7 Q457.8,278.5 469.2,277.9 Q480.6,277.3 492.0,278.2 Q503.4,279.2 514.8,279.1 Q526.2,279.1 537.5,279.0 Q548.9,278.9 560.3,278.5 Q571.7,278.0 583.1,278.0 Q594.5,277.9 605.8,277.8 Q617.2,277.8 628.6,278.5 Q640.0,279.2 651.4,278.6 Q662.8,278.0 674.2,278.6 Q685.5,279.2 696.9,278.2 Q708.3,277.2 719.7,277.0 Q731.1,276.8 742.5,277.4 Q753.8,277.9 765.2,277.6 Q776.6,277.2 788.0,277.3 Q799.4,277.4 810.8,277.1 Q822.2,276.8 833.5,276.9 Q844.9,277.0 856.3,277.4 Q867.7,277.8 879.1,277.4 Q890.5,276.9 901.8,277.2 Q913.2,277.5 924.6,277.7 L936.0,278.0" fill="none" stroke="#5b3fc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M936.0,278.0 Q931.3,280.8 928.9,282.3 L926.6,283.7" fill="none" stroke="#5b3fc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
